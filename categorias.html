@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorias | Safay</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  
+  
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+
+<body>
+
+  <div class="top-bar">▣ PARCELE EM ATÉ 3X SEM JUROS</div>
+
+  <header class="header">
+
+    <div class="header-actions">
+
+      <div class="search-container">
+        <input type="text" placeholder="Buscar produtos" class="search-input">
+        <button class="search-btn">⌕</button>
+      </div>
+
+      <button class="cart-icon" onclick="abrirCarrinho()">
+        🛒
+        <span id="cart-count">0</span>
+      </button>
+
+    </div>
+
+    <a href="index.html" class="logo">
+      <img src="img/logo-safay.png" alt="Safay">
+    </a>
+
+    <nav class="menu">
+
+      <a href="index.html">INÍCIO</a>
+
+      <div class="menu-category">
+
+        <a href="categorias.html">CATEGORIAS</a>
+
+        <div class="dropdown-categorias">
+
+          <div>
+            <a href="categorias.html">VER TODAS</a>
+            <a href="categorias.html?categoria=nova-colecao">NOVA COLEÇÃO</a>
+            <a href="categorias.html?categoria=vestidos">VESTIDOS</a>
+            <a href="categorias.html?categoria=blusas-femininas">BLUSAS FEMININAS</a>
+            <a href="categorias.html?categoria=bodys">BODYS</a>
+            <a href="categorias.html?categoria=saias">SAIAS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=shorts-femininos">SHORTS FEMININOS</a>
+            <a href="categorias.html?categoria=macaquinhos">MACAQUINHOS</a>
+            <a href="categorias.html?categoria=calcas-femininas">CALÇAS FEMININAS</a>
+            <a href="categorias.html?categoria=blusas-masculinas">BLUSAS MASCULINAS</a>
+            <a href="categorias.html?categoria=bermudas-masculinas">BERMUDAS MASCULINAS</a>
+            <a href="categorias.html?categoria=calcas-masculinas">CALÇAS MASCULINAS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=calcados-femininos">CALÇADOS FEMININOS</a>
+            <a href="categorias.html?categoria=calcados-masculinos">CALÇADOS MASCULINOS</a>
+            <a href="categorias.html?categoria=perfumes">PERFUMES</a>
+            <a href="categorias.html?categoria=bolsas">BOLSAS</a>
+            <a href="categorias.html?categoria=acessorios">ACESSÓRIOS</a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <a href="sobre.html">SOBRE NÓS</a>
+      <a href="login.html">LOGIN / CADASTRE-SE</a>
+      <a href="meus-pedidos.html">MEUS PEDIDOS</a>
+
+    </nav>
+
+  </header>
+
+  <section class="categorias-hero">
+    <h1>✦ NOSSAS CATEGORIAS ✦</h1>
+    <p>Encontre o que você procura!</p>
+  </section>
+
+  <section class="categorias-filtros">
+
+    <span id="texto-filtro-atual">Mostrando todas as categorias</span>
+
+    <div class="filtros-row">
+
+      <div class="filtro-group">
+
+        <label>Filtrar por:</label>
+
+        <div class="custom-select" data-filter="categoria">
+
+          <button type="button">
+            Categorias
+            <span>⌄</span>
+          </button>
+
+          <div class="custom-options">
+            <div data-value="todas">TODAS</div>
+            <div data-value="nova-colecao">NOVA COLEÇÃO</div>
+            <div data-value="vestidos">VESTIDOS</div>
+            <div data-value="blusas-femininas">BLUSAS FEMININAS</div>
+            <div data-value="bodys">BODYS</div>
+            <div data-value="saias">SAIAS</div>
+            <div data-value="shorts-femininos">SHORTS FEMININOS</div>
+            <div data-value="macaquinhos">MACAQUINHOS</div>
+            <div data-value="calcas-femininas">CALÇAS FEMININAS</div>
+            <div data-value="blusas-masculinas">BLUSAS MASCULINAS</div>
+            <div data-value="bermudas-masculinas">BERMUDAS MASCULINAS</div>
+            <div data-value="calcas-masculinas">CALÇAS MASCULINAS</div>
+            <div data-value="calcados-femininos">CALÇADOS FEMININOS</div>
+            <div data-value="calcados-masculinos">CALÇADOS MASCULINOS</div>
+            <div data-value="perfumes">PERFUMES</div>
+            <div data-value="bolsas">BOLSAS</div>
+            <div data-value="acessorios">ACESSÓRIOS</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="custom-select" data-filter="preco">
+
+        <button type="button">
+          Preço
+          <span>⌄</span>
+        </button>
+
+        <div class="custom-options">
+          <div data-value="todos">Todos</div>
+          <div data-value="ate-50">Até R$ 50,00</div>
+          <div data-value="50-100">R$ 50 a R$ 100</div>
+          <div data-value="100-200">R$ 100 a R$ 200</div>
+          <div data-value="acima-200">Acima de R$ 200</div>
+        </div>
+
+      </div>
+
+      <div class="custom-select" data-filter="genero">
+
+        <button type="button">
+          Gênero
+          <span>⌄</span>
+        </button>
+
+        <div class="custom-options">
+          <div data-value="todos">Todos</div>
+          <div data-value="feminino">Feminino</div>
+          <div data-value="masculino">Masculino</div>
+        </div>
+
+      </div>
+
+      <div class="custom-select" data-filter="ordem">
+
+        <button type="button">
+          Ordenar por
+          <span>⌄</span>
+        </button>
+
+        <div class="custom-options">
+          <div data-value="relevancia">Relevância</div>
+          <div data-value="menor-preco">Menor preço</div>
+          <div data-value="maior-preco">Maior preço</div>
+          <div data-value="mais-recentes">Mais recentes</div>
+          <div data-value="mais-vendidos">Mais vendidos</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="categorias-produtos">
+
+    <div class="categoria-produto-card"
+      data-id="101"
+      data-nome="Vestido Nicolle"
+      data-preco="150"
+      data-imagem="img/vestido-nicolle.png"
+      data-categoria="nova-colecao vestidos"
+      data-genero="feminino"
+      data-recente="8"
+      data-vendidos="72">
+
+      <span class="novo-badge">NOVO</span>
+
+      <div class="product-image-area">
+
+        <img src="img/vestido-nicolle.png" alt="Vestido Nicolle">
+
+        <div class="product-options categoria-options">
+
+          <label>Cor/Tamanho</label>
+
+          <select class="size-select categoria-size-select">
+            <option value="P">P</option>
+            <option value="M">M</option>
+            <option value="G">G</option>
+          </select>
+
+          <button class="add-cart-btn" onclick="adicionarCategoriaAoCarrinho(this)">
+            Adicionar ao Carrinho
+          </button>
+
+          <button class="details-btn" onclick="abrirDetalhesCategoria(this)">
+            Ver Detalhes
+          </button>
+
+        </div>
+
+      </div>
+
+      <h3>Vestido Nicolle</h3>
+      <strong>R$ 150,00</strong>
+      <p>3x de R$ 50,00 sem juros</p>
+
+      <button onclick="mostrarOpcoesCategoria(this)">COMPRAR</button>
+
+    </div>
+
+    <div class="categoria-produto-card"
+      data-id="102"
+      data-nome="Camisa Polo"
+      data-preco="60"
+      data-imagem="img/camisa-polo.png"
+      data-categoria="nova-colecao blusas-masculinas"
+      data-genero="masculino"
+      data-recente="7"
+      data-vendidos="64">
+
+      <span class="novo-badge">NOVO</span>
+
+      <div class="product-image-area">
+
+        <img src="img/camisa-polo.png" alt="Camisa Polo">
+
+        <div class="product-options categoria-options">
+
+          <label>Cor/Tamanho</label>
+
+          <select class="size-select categoria-size-select">
+            <option value="M">M</option>
+            <option value="G">G</option>
+            <option value="GG">GG</option>
+          </select>
+
+          <button class="add-cart-btn" onclick="adicionarCategoriaAoCarrinho(this)">
+            Adicionar ao Carrinho
+          </button>
+
+          <button class="details-btn" onclick="abrirDetalhesCategoria(this)">
+            Ver Detalhes
+          </button>
+
+        </div>
+
+      </div>
+
+      <h3>Camisa Polo</h3>
+      <strong>R$ 60,00</strong>
+      <p>3x de R$ 20,00 sem juros</p>
+
+      <button onclick="mostrarOpcoesCategoria(this)">COMPRAR</button>
+
+    </div>
+
+    <div class="categoria-produto-card"
+      data-id="103"
+      data-nome="Sapatênis Casual"
+      data-preco="120"
+      data-imagem="img/sapatenis.png"
+      data-categoria="nova-colecao calcados-masculinos"
+      data-genero="masculino"
+      data-recente="6"
+      data-vendidos="41">
+
+      <span class="novo-badge">NOVO</span>
+
+      <div class="product-image-area">
+
+        <img src="img/sapatenis.png" alt="Sapatênis Casual">
+
+        <div class="product-options categoria-options">
+
+          <label>Cor/Tamanho</label>
+
+          <select class="size-select categoria-size-select">
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+          </select>
+
+          <button class="add-cart-btn" onclick="adicionarCategoriaAoCarrinho(this)">
+            Adicionar ao Carrinho
+          </button>
+
+          <button class="details-btn" onclick="abrirDetalhesCategoria(this)">
+            Ver Detalhes
+          </button>
+
+        </div>
+
+      </div>
+
+      <h3>Sapatênis Casual</h3>
+      <strong>R$ 120,00</strong>
+      <p>3x de R$ 40,00 sem juros</p>
+
+      <button onclick="mostrarOpcoesCategoria(this)">COMPRAR</button>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    <div class="footer-column footer-brand">
+      <img class="footer-logo" src="img/logo-safay.png" alt="Safay">
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTATO</h4>
+      <p>(92) XXXXX-XXXX</p>
+      <p>Seg à Sáb: 9h às 20h</p>
+      <p>Av. Nepal, n°06, Nova Cidade, Manaus - AM</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>REDES SOCIAIS</h4>
+      <p>(92) XXXXX-XXXX</p>
+      <p>@safay_modaseveiadades</p>
+    </div>
+
+    <div class="footer-column">
+
+      <h4>POLÍTICA DE TROCA</h4>
+
+      <p>
+        Aceitamos trocas em até 7 dias após o recebimento do produto.
+        O item deve estar sem uso e com etiqueta.
+        Para solicitar a troca entre em contato via WhatsApp.
+      </p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h4>PAGAMENTOS</h4>
+
+      <div class="payment-icons">
+        <img src="img/pay-visa.png" alt="">
+        <img src="img/pay-mastercard.png" alt="">
+        <img src="img/pay-pix.png" alt="">
+      </div>
+
+    </div>
+
+  </footer>
+
+  <div class="copyright">
+    © 2026 Safay Roupas e Variedades. Todos os direitos reservados.
+  </div>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+
+  <aside class="cart-panel" id="cart-panel">
+
+    <div class="cart-header">
+      <h2>Meu Carrinho (<span id="cart-title-count">0</span>)</h2>
+      <button onclick="fecharCarrinho()">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-total">
+
+      <div>
+        <span>Total:</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+
+      <p id="cart-installments">ou até 3x de R$ 0,00</p>
+
+      <button class="checkout-btn" onclick="window.location.href='pagamento.html'">
+        FINALIZAR COMPRA
+      </button>
+
+    </div>
+
+  </aside>
+
+  <script>
+    function mostrarOpcoesCategoria(botao) {
+      const card = botao.closest(".categoria-produto-card");
+
+      document.querySelectorAll(".categoria-produto-card").forEach(item => {
+        if (item !== card) {
+          item.classList.remove("show-options");
+        }
+      });
+
+      card.classList.toggle("show-options");
+    }
+
+    function adicionarCategoriaAoCarrinho(botao) {
+      const card = botao.closest(".categoria-produto-card");
+      const tamanhoSelect = card.querySelector(".categoria-size-select");
+
+      const produto = {
+        id: Number(card.dataset.id),
+        name: card.dataset.nome,
+        price: Number(card.dataset.preco),
+        imageUrl: card.dataset.imagem,
+        size: tamanhoSelect.value
+      };
+
+      window.adicionarProdutoNoCarrinho(produto);
+
+      card.classList.remove("show-options");
+    }
+
+    function abrirDetalhesCategoria(botao) {
+      const card = botao.closest(".categoria-produto-card");
+      const id = card.dataset.id;
+
+      window.location.href = `produto-detalhe.html?id=${id}`;
+    }
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const params = new URLSearchParams(window.location.search);
+      const categoriaUrl = params.get("categoria") || "todas";
+
+      const produtosContainer = document.querySelector(".categorias-produtos");
+      const produtos = Array.from(document.querySelectorAll(".categoria-produto-card"));
+      const textoFiltroAtual = document.getElementById("texto-filtro-atual");
+      const heroTitulo = document.querySelector(".categorias-hero h1");
+      const heroTexto = document.querySelector(".categorias-hero p");
+
+      const filtros = {
+        categoria: categoriaUrl,
+        preco: "todos",
+        genero: "todos",
+        ordem: "relevancia"
+      };
+
+      function atualizarHero() {
+        if (filtros.categoria === "nova-colecao") {
+          heroTitulo.innerHTML = "✦ NOVA COLEÇÃO 2026 ✦";
+          heroTexto.innerHTML = "As últimas tendências chegaram para você!";
+        } else {
+          heroTitulo.innerHTML = "✦ NOSSAS CATEGORIAS ✦";
+          heroTexto.innerHTML = "Encontre o que você procura!";
+        }
+      }
+
+      function formatarTextoCategoria(categoria) {
+        if (categoria === "todas") return "todas as categorias";
+        if (categoria === "nova-colecao") return "8 produtos";
+
+        return categoria
+          .replaceAll("-", " ")
+          .replace(/\b\w/g, letra => letra.toUpperCase());
+      }
+
+      function atualizarTextoFiltro() {
+        if (filtros.categoria === "nova-colecao") {
+          textoFiltroAtual.textContent = "Mostrando 8 produtos";
+        } else {
+          textoFiltroAtual.textContent = `Mostrando ${formatarTextoCategoria(filtros.categoria)}`;
+        }
+      }
+
+      function ordenarProdutos() {
+        const produtosOrdenados = [...produtos];
+
+        if (filtros.ordem === "menor-preco") {
+          produtosOrdenados.sort((a, b) => Number(a.dataset.preco) - Number(b.dataset.preco));
+        }
+
+        if (filtros.ordem === "maior-preco") {
+          produtosOrdenados.sort((a, b) => Number(b.dataset.preco) - Number(a.dataset.preco));
+        }
+
+        if (filtros.ordem === "mais-recentes") {
+          produtosOrdenados.sort((a, b) => Number(b.dataset.recente) - Number(a.dataset.recente));
+        }
+
+        if (filtros.ordem === "mais-vendidos") {
+          produtosOrdenados.sort((a, b) => Number(b.dataset.vendidos) - Number(a.dataset.vendidos));
+        }
+
+        produtosOrdenados.forEach(produto => {
+          produtosContainer.appendChild(produto);
+        });
+      }
+
+      function filtrarProdutos() {
+        ordenarProdutos();
+        atualizarHero();
+
+        produtos.forEach(produto => {
+          const categoriasProduto = produto.dataset.categoria.split(" ");
+          const precoProduto = Number(produto.dataset.preco || 0);
+          const generoProduto = produto.dataset.genero || "todos";
+
+          let mostrar = true;
+
+          if (filtros.categoria !== "todas" && !categoriasProduto.includes(filtros.categoria)) {
+            mostrar = false;
+          }
+
+          if (filtros.genero !== "todos" && generoProduto !== filtros.genero) {
+            mostrar = false;
+          }
+
+          if (filtros.preco === "ate-50" && precoProduto > 50) mostrar = false;
+
+          if (filtros.preco === "50-100" && (precoProduto < 50 || precoProduto > 100)) {
+            mostrar = false;
+          }
+
+          if (filtros.preco === "100-200" && (precoProduto < 100 || precoProduto > 200)) {
+            mostrar = false;
+          }
+
+          if (filtros.preco === "acima-200" && precoProduto <= 200) {
+            mostrar = false;
+          }
+
+          produto.style.display = mostrar ? "block" : "none";
+        });
+
+        atualizarTextoFiltro();
+      }
+
+      document.querySelectorAll(".custom-select").forEach(select => {
+        const button = select.querySelector("button");
+        const options = select.querySelectorAll(".custom-options div");
+        const filterName = select.dataset.filter;
+
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".custom-select").forEach(item => {
+            if (item !== select) {
+              item.classList.remove("active");
+            }
+          });
+
+          select.classList.toggle("active");
+        });
+
+        options.forEach(option => {
+          option.addEventListener("click", function () {
+            const value = option.dataset.value;
+            const text = option.textContent.trim();
+
+            filtros[filterName] = value;
+
+            if (filterName === "categoria") {
+              button.innerHTML = value === "todas"
+                ? `Categorias <span>⌄</span>`
+                : `${text.charAt(0) + text.slice(1).toLowerCase()} <span>⌄</span>`;
+
+              const novaUrl = value === "todas"
+                ? "categorias.html"
+                : `categorias.html?categoria=${value}`;
+
+              window.history.replaceState(null, "", novaUrl);
+            } else {
+              button.innerHTML = `${text} <span>⌄</span>`;
+            }
+
+            select.classList.remove("active");
+            filtrarProdutos();
+          });
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".custom-select")) {
+          document.querySelectorAll(".custom-select").forEach(select => {
+            select.classList.remove("active");
+          });
+        }
+      });
+
+      if (categoriaUrl !== "todas") {
+        const categoriaOption = document.querySelector(
+          `.custom-select[data-filter="categoria"] .custom-options div[data-value="${categoriaUrl}"]`
+        );
+
+        const categoriaButton = document.querySelector(
+          `.custom-select[data-filter="categoria"] button`
+        );
+
+        if (categoriaOption && categoriaButton) {
+          const texto = categoriaOption.textContent.trim();
+
+          categoriaButton.innerHTML =
+            `${texto.charAt(0) + texto.slice(1).toLowerCase()} <span>⌄</span>`;
+        }
+      }
+
+      filtrarProdutos();
+    });
+  </script>
+
+</body>
+</html>

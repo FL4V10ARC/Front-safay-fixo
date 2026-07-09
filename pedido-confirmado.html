@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado | Safay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="script.js"></script>
+  <style>
+    .confirmacao-page {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+    .confirmacao-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    .confirmacao-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .confirmacao-box h1 { font-size: 1.8rem; color: #111; margin-bottom: .5rem; }
+    .confirmacao-box p { color: #555; margin-bottom: 1rem; line-height: 1.6; }
+    .pedido-numero { font-size: 1rem; font-weight: 700; color: #c0392b; background: #fef2f2; padding: .5rem 1rem; border-radius: 8px; display: inline-block; margin-bottom: 1.5rem; }
+    .confirmacao-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primario { background: #c0392b; color: #fff; padding: .9rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: .95rem; }
+    .btn-secundario { background: transparent; color: #c0392b; border: 2px solid #c0392b; padding: .9rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: .95rem; }
+    .whatsapp-info { margin-top: 2rem; padding: 1rem; background: #f0fdf4; border-radius: 10px; }
+    .whatsapp-info p { margin: 0; font-size: .9rem; color: #16a34a; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">▣ PARCELE EM ATÉ 3X SEM JUROS</div>
+
+  <header class="header">
+    <div class="header-actions">
+      <div class="search-container">
+        <input type="text" placeholder="Buscar produtos" class="search-input">
+        <button class="search-btn">⌕</button>
+      </div>
+      <button class="cart-icon" onclick="abrirCarrinho()">
+        🛒 <span id="cart-count">0</span>
+      </button>
+    </div>
+    <a href="index.html" class="logo">
+      <img src="img/logo-safay.png" alt="Safay">
+    </a>
+    <nav class="menu">
+      <a href="index.html">INÍCIO</a>
+      <a href="categorias.html">CATEGORIAS</a>
+      <a href="sobre.html">SOBRE NÓS</a>
+      <a href="login.html">LOGIN / CADASTRE-SE</a>
+      <a href="meus-pedidos.html">MEUS PEDIDOS</a>
+    </nav>
+  </header>
+
+  <main class="confirmacao-page">
+    <div class="confirmacao-box">
+      <div class="confirmacao-icon">🎉</div>
+      <h1>Pedido realizado!</h1>
+      <p>Seu pedido foi registrado com sucesso. Em breve entraremos em contato pelo WhatsApp para confirmar os detalhes.</p>
+      <div class="pedido-numero" id="pedido-numero">Carregando...</div>
+
+      <div class="whatsapp-info">
+        <p>📱 Acompanhe pelo WhatsApp: <strong>(92) XXXXX-XXXX</strong></p>
+      </div>
+
+      <div class="confirmacao-btns" style="margin-top:2rem;">
+        <a href="meus-pedidos.html" class="btn-primario">Ver meus pedidos</a>
+        <a href="index.html" class="btn-secundario">Continuar comprando</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Meu Carrinho (<span id="cart-title-count">0</span>)</h2>
+      <button onclick="fecharCarrinho()">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-total">
+      <div><span>Total:</span><strong id="cart-total">R$ 0,00</strong></div>
+      <p id="cart-installments">ou até 3x de R$ 0,00</p>
+      <button class="checkout-btn" onclick="window.location.href='pagamento.html'">FINALIZAR COMPRA</button>
+    </div>
+  </aside>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const el = document.getElementById("pedido-numero");
+    if (id && el) {
+      el.textContent = `Pedido #${id.slice(-6).toUpperCase()}`;
+    } else if (el) {
+      el.textContent = "Pedido registrado";
+    }
+  </script>
+</body>
+</html>

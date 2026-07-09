@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pagamento | Safay</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  
+  
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="pagamento.js"></script>
+</head>
+
+<body>
+
+  <div class="top-bar">▣ PARCELE EM ATÉ 3X SEM JUROS</div>
+
+  <header class="header">
+
+    <div class="header-actions">
+
+      <div class="search-container">
+        <input type="text" placeholder="Buscar produtos" class="search-input">
+        <button class="search-btn">⌕</button>
+      </div>
+
+      <button class="cart-icon" onclick="abrirCarrinho()">
+        🛒
+        <span id="cart-count">0</span>
+      </button>
+
+    </div>
+
+    <a href="index.html" class="logo">
+      <img src="img/logo-safay.png" alt="Safay">
+    </a>
+
+    <nav class="menu">
+
+      <a href="index.html">INÍCIO</a>
+
+      <div class="menu-category">
+
+        <a href="categorias.html">CATEGORIAS</a>
+
+        <div class="dropdown-categorias">
+
+          <div>
+            <a href="categorias.html">VER TODAS</a>
+            <a href="categorias.html?categoria=nova-colecao">NOVA COLEÇÃO</a>
+            <a href="categorias.html?categoria=vestidos">VESTIDOS</a>
+            <a href="categorias.html?categoria=blusas-femininas">BLUSAS FEMININAS</a>
+            <a href="categorias.html?categoria=bodys">BODYS</a>
+            <a href="categorias.html?categoria=saias">SAIAS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=shorts-femininos">SHORTS FEMININOS</a>
+            <a href="categorias.html?categoria=macaquinhos">MACAQUINHOS</a>
+            <a href="categorias.html?categoria=calcas-femininas">CALÇAS FEMININAS</a>
+            <a href="categorias.html?categoria=blusas-masculinas">BLUSAS MASCULINAS</a>
+            <a href="categorias.html?categoria=bermudas-masculinas">BERMUDAS MASCULINAS</a>
+            <a href="categorias.html?categoria=calcas-masculinas">CALÇAS MASCULINAS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=calcados-femininos">CALÇADOS FEMININOS</a>
+            <a href="categorias.html?categoria=calcados-masculinos">CALÇADOS MASCULINOS</a>
+            <a href="categorias.html?categoria=perfumes">PERFUMES</a>
+            <a href="categorias.html?categoria=bolsas">BOLSAS</a>
+            <a href="categorias.html?categoria=acessorios">ACESSÓRIOS</a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <a href="sobre.html">SOBRE NÓS</a>
+      <a href="login.html">LOGIN / CADASTRE-SE</a>
+      <a href="meus-pedidos.html">MEUS PEDIDOS</a>
+
+    </nav>
+
+  </header>
+
+    <main class="pagamento-page">
+
+    <section class="pagamento-form-area">
+
+      <h1>Finalizar Pedido</h1>
+
+      <div id="login-aviso" class="login-aviso hidden">
+        <p>Você precisa estar logado para finalizar a compra. <a href="login.html">Entrar</a></p>
+      </div>
+
+      <form class="pagamento-form" id="pagamento-form">
+
+        <h2>Tipo de Entrega</h2>
+
+        <div class="entrega-opcoes">
+          <label class="entrega-opcao">
+            <input type="radio" name="entrega" value="RETIRADA" checked>
+            <span>🏪 Retirada na loja</span>
+            <small>Av. Nepal, nº06, Nova Cidade, Manaus</small>
+          </label>
+          <label class="entrega-opcao">
+            <input type="radio" name="entrega" value="ENTREGA">
+            <span>🚚 Entrega em casa</span>
+          </label>
+        </div>
+
+        <div id="endereco-form" class="hidden">
+          <h2>Endereço de Entrega</h2>
+          <label>Rua / Avenida</label>
+          <input type="text" id="rua" placeholder="Ex: Av. Nepal">
+          <label>Número</label>
+          <input type="text" id="numero" placeholder="06">
+          <label>Bairro</label>
+          <input type="text" id="bairro" placeholder="Nova Cidade">
+          <div class="pagamento-grid endereco-grid">
+            <div>
+              <label>Cidade</label>
+              <input type="text" id="cidade" placeholder="Manaus" value="Manaus">
+            </div>
+            <div>
+              <label>UF</label>
+              <input type="text" id="estado" maxlength="2" placeholder="AM" value="AM">
+            </div>
+          </div>
+        </div>
+
+        <div class="pagamento-divisor"></div>
+
+        <h2>Forma de Pagamento</h2>
+
+        <div class="pagamento-metodos">
+          <label class="metodo-pagamento-radio">
+            <input type="radio" name="pagamento" value="PIX" checked>
+            <span>Pix</span>
+          </label>
+          <label class="metodo-pagamento-radio">
+            <input type="radio" name="pagamento" value="CREDITO">
+            <span>Cartão de Crédito</span>
+          </label>
+          <label class="metodo-pagamento-radio">
+            <input type="radio" name="pagamento" value="DEBITO">
+            <span>Cartão de Débito</span>
+          </label>
+        </div>
+
+        <label>Observações (opcional)</label>
+        <textarea id="observacoes" placeholder="Alguma instrução especial?" rows="3"></textarea>
+
+      </form>
+
+    </section>
+
+    <aside class="pagamento-resumo">
+      <h2>Resumo do Pedido</h2>
+
+      <p id="carrinho-vazio" class="hidden">Seu carrinho está vazio. <a href="index.html">Voltar às compras</a></p>
+
+      <div id="resumo-itens"></div>
+
+      <div class="resumo-valores">
+        <div class="resumo-linha">
+          <span>Subtotal</span>
+          <strong id="resumo-subtotal">R$ 0,00</strong>
+        </div>
+        <div class="resumo-linha">
+          <span>Frete</span>
+          <strong id="resumo-frete">Grátis</strong>
+        </div>
+        <div class="resumo-linha resumo-total">
+          <span>Total</span>
+          <strong id="resumo-total">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <button id="btn-finalizar" class="checkout-btn">FINALIZAR COMPRA</button>
+
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+
+    <div class="footer-column footer-brand">
+      <img class="footer-logo" src="img/logo-safay.png" alt="Safay">
+    </div>
+
+    <div class="footer-column">
+
+      <h4>CONTATO</h4>
+
+      <p>(92) XXXXX-XXXX</p>
+      <p>Seg à Sáb: 9h às 20h</p>
+      <p>Av. Nepal, n°06, Nova Cidade, Manaus - AM</p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h4>REDES SOCIAIS</h4>
+
+      <p>(92) XXXXX-XXXX</p>
+      <p>@safay_modaseveiadades</p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h4>POLÍTICA DE TROCA</h4>
+
+      <p>
+        Aceitamos trocas em até 7 dias após o recebimento do produto.
+        O item deve estar sem uso e com etiqueta.
+        Para solicitar a troca entre em contato via WhatsApp.
+      </p>
+
+    </div>
+
+    <div class="footer-column">
+
+      <h4>PAGAMENTOS</h4>
+
+      <div class="payment-icons">
+        <img src="img/pay-visa.png" alt="">
+        <img src="img/pay-mastercard.png" alt="">
+        <img src="img/pay-pix.png" alt="">
+      </div>
+
+    </div>
+
+  </footer>
+
+  <div class="copyright">
+    © 2026 Safay Roupas e Variedades.
+    Todos os direitos reservados.
+  </div>
+
+  <!-- ===== MÁSCARAS E CEP ===== -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const cepInput = document.getElementById("cep");
+      const enderecoInput = document.getElementById("endereco");
+      const bairroInput = document.getElementById("bairro");
+      const cidadeInput = document.getElementById("cidade");
+      const ufInput = document.getElementById("uf");
+
+      const numeroInput = document.getElementById("numero");
+
+      const numeroCartaoInput = document.getElementById("numero-cartao");
+      const validadeCartaoInput = document.getElementById("validade-cartao");
+      const cvvCartaoInput = document.getElementById("cvv-cartao");
+      const parcelasInput = document.getElementById("parcelas");
+
+      const numeroCartaoDebitoInput = document.getElementById("numero-cartao-debito");
+      const validadeCartaoDebitoInput = document.getElementById("validade-cartao-debito");
+      const cvvCartaoDebitoInput = document.getElementById("cvv-cartao-debito");
+
+      function somenteNumeros(valor) {
+        return valor.replace(/\D/g, "");
+      }
+
+      function aplicarMascaraCep(valor) {
+        valor = somenteNumeros(valor).slice(0, 8);
+
+        if (valor.length > 5) {
+          return valor.slice(0, 5) + "-" + valor.slice(5);
+        }
+
+        return valor;
+      }
+
+      function aplicarMascaraCartao(valor) {
+        valor = somenteNumeros(valor).slice(0, 16);
+        return valor.replace(/(\d{4})(?=\d)/g, "$1 ");
+      }
+
+      function aplicarMascaraValidade(valor) {
+        valor = somenteNumeros(valor).slice(0, 4);
+
+        if (valor.length > 2) {
+          return valor.slice(0, 2) + "/" + valor.slice(2);
+        }
+
+        return valor;
+      }
+
+      numeroInput.addEventListener("input", function () {
+        this.value = somenteNumeros(this.value);
+      });
+
+      parcelasInput.addEventListener("input", function () {
+        this.value = somenteNumeros(this.value);
+      });
+
+      numeroCartaoInput.addEventListener("input", function () {
+        this.value = aplicarMascaraCartao(this.value);
+      });
+
+      validadeCartaoInput.addEventListener("input", function () {
+        this.value = aplicarMascaraValidade(this.value);
+      });
+
+      cvvCartaoInput.addEventListener("input", function () {
+        this.value = somenteNumeros(this.value).slice(0, 3);
+      });
+
+      numeroCartaoDebitoInput.addEventListener("input", function () {
+        this.value = aplicarMascaraCartao(this.value);
+      });
+
+      validadeCartaoDebitoInput.addEventListener("input", function () {
+        this.value = aplicarMascaraValidade(this.value);
+      });
+
+      cvvCartaoDebitoInput.addEventListener("input", function () {
+        this.value = somenteNumeros(this.value).slice(0, 3);
+      });
+
+      cepInput.addEventListener("input", function () {
+        this.value = aplicarMascaraCep(this.value);
+      });
+
+      cepInput.addEventListener("blur", async function () {
+
+        const cep = somenteNumeros(this.value);
+
+        if (cep.length !== 8) return;
+
+        try {
+
+          const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+          const dados = await resposta.json();
+
+          if (dados.erro) {
+            alert("CEP não encontrado.");
+            return;
+          }
+
+          enderecoInput.value = dados.logradouro || "";
+          bairroInput.value = dados.bairro || "";
+          cidadeInput.value = dados.localidade || "";
+          ufInput.value = dados.uf || "";
+
+          numeroInput.focus();
+
+        } catch (erro) {
+          alert("Não foi possível buscar o CEP no momento.");
+        }
+
+      });
+
+    });
+
+  </script>
+
+  <!-- ===== MÉTODOS DE PAGAMENTO ===== -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const botoesMetodo = document.querySelectorAll(".metodo-pagamento");
+
+      const camposCredito = document.getElementById("campos-credito");
+      const camposDebito = document.getElementById("campos-debito");
+      const camposPix = document.getElementById("campos-pix");
+
+      function esconderTodos() {
+        camposCredito.classList.remove("ativo");
+        camposDebito.classList.remove("ativo");
+        camposPix.classList.remove("ativo");
+      }
+
+      botoesMetodo.forEach(botao => {
+
+        botao.addEventListener("click", function () {
+
+          botoesMetodo.forEach(item => {
+            item.classList.remove("ativo");
+          });
+
+          botao.classList.add("ativo");
+
+          esconderTodos();
+
+          const metodo = botao.dataset.metodo;
+
+          if (metodo === "credito") {
+            camposCredito.classList.add("ativo");
+          }
+
+          if (metodo === "debito") {
+            camposDebito.classList.add("ativo");
+          }
+
+          if (metodo === "pix") {
+            camposPix.classList.add("ativo");
+          }
+
+        });
+
+      });
+
+    });
+
+  </script>
+
+  <!-- ===== RESUMO DO PEDIDO ===== -->
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const CART_KEY = "safayCarrinhoOficial";
+
+      const resumoItens = document.getElementById("resumo-pagamento-itens");
+      const subtotalElemento = document.getElementById("pagamento-subtotal");
+      const totalElemento = document.getElementById("pagamento-total");
+
+      function formatarPreco(valor) {
+        return Number(valor).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL"
+        });
+      }
+
+      function buscarCarrinho() {
+        try {
+          const data = localStorage.getItem(CART_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function salvarCarrinho(carrinho) {
+
+        localStorage.setItem(
+          CART_KEY,
+          JSON.stringify(carrinho)
+        );
+
+        if (window.atualizarCarrinho) {
+          window.atualizarCarrinho();
+        }
+
+      }
+
+      function renderizarResumo() {
+
+        const carrinho = buscarCarrinho();
+
+        resumoItens.innerHTML = "";
+
+        let subtotal = 0;
+
+        if (carrinho.length === 0) {
+
+          resumoItens.innerHTML = `
+            <p class="pagamento-carrinho-vazio">
+              Seu carrinho está vazio.
+            </p>
+          `;
+
+          subtotalElemento.textContent = formatarPreco(0);
+          totalElemento.textContent = formatarPreco(0);
+
+          return;
+
+        }
+
+        carrinho.forEach((item, index) => {
+
+          subtotal += Number(item.price) * Number(item.quantity);
+
+          resumoItens.innerHTML += `
+            <div class="resumo-produto">
+
+              <img src="${item.imageUrl}" alt="${item.name}">
+
+              <div class="resumo-produto-info">
+
+                <h3>
+                  ${item.name}
+                  <span>(${item.size})</span>
+                </h3>
+
+                <strong>${formatarPreco(item.price)}</strong>
+
+                <div class="resumo-quantidade">
+
+                  <button
+                    type="button"
+                    onclick="alterarQuantidadePagamento(${index}, -1)"
+                  >
+                    -
+                  </button>
+
+                  <span>${item.quantity}</span>
+
+                  <button
+                    type="button"
+                    onclick="alterarQuantidadePagamento(${index}, 1)"
+                  >
+                    +
+                  </button>
+
+                </div>
+
+              </div>
+
+              <button
+                type="button"
+                class="resumo-remover"
+                onclick="removerProdutoPagamento(${index})"
+              >
+                🗑
+              </button>
+
+            </div>
+          `;
+
+        });
+
+        subtotalElemento.textContent = formatarPreco(subtotal);
+        totalElemento.textContent = formatarPreco(subtotal);
+
+      }
+
+      window.alterarQuantidadePagamento = function(index, amount) {
+
+        const carrinho = buscarCarrinho();
+
+        if (!carrinho[index]) return;
+
+        carrinho[index].quantity += amount;
+
+        if (carrinho[index].quantity <= 0) {
+          carrinho.splice(index, 1);
+        }
+
+        salvarCarrinho(carrinho);
+        renderizarResumo();
+
+      };
+
+      window.removerProdutoPagamento = function(index) {
+
+        const carrinho = buscarCarrinho();
+
+        if (!carrinho[index]) return;
+
+        carrinho.splice(index, 1);
+
+        salvarCarrinho(carrinho);
+        renderizarResumo();
+
+      };
+
+      renderizarResumo();
+
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Safay Roupas e Variedades</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  
+  <script type="module" src="cart.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+
+  <div class="top-bar">▣ PARCELE EM ATÉ 3X SEM JUROS</div>
+
+  <header class="header">
+    <div class="header-actions">
+      <div class="search-container">
+        <input type="text" placeholder="Buscar produtos" class="search-input">
+        <button class="search-btn">⌕</button>
+      </div>
+
+      <button class="cart-icon" onclick="abrirCarrinho()">🛒<span id="cart-count">0</span></button>
+    </div>
+
+    <a href="#inicio" class="logo">
+      <img src="img/logo-safay.png" alt="Safay">
+    </a>
+
+    <nav class="menu">
+      <a href="index.html">INÍCIO</a>
+
+      <div class="menu-category">
+        <a href="categorias.html">CATEGORIAS</a>
+
+        <div class="dropdown-categorias">
+          <div>
+            <a href="categorias.html">VER TODAS</a>
+            <a href="categorias.html?categoria=nova-colecao">NOVA COLEÇÃO</a>
+            <a href="categorias.html?categoria=vestidos">VESTIDOS</a>
+            <a href="categorias.html?categoria=blusas-femininas">BLUSAS FEMININAS</a>
+            <a href="categorias.html?categoria=bodys">BODYS</a>
+            <a href="categorias.html?categoria=saias">SAIAS</a>
+            <a href="categorias.html?categoria=shorts-femininos">SHORTS FEMININOS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=macaquinhos">MACAQUINHOS</a>
+            <a href="categorias.html?categoria=calcas-femininas">CALÇAS FEMININAS</a>
+            <a href="categorias.html?categoria=blusas-masculinas">BLUSAS MASCULINAS</a>
+            <a href="categorias.html?categoria=bermudas-masculinas">BERMUDAS MASCULINAS</a>
+            <a href="categorias.html?categoria=calcas-masculinas">CALÇAS MASCULINAS</a>
+          </div>
+
+          <div>
+            <a href="categorias.html?categoria=calcados-femininos">CALÇADOS FEMININOS</a>
+            <a href="categorias.html?categoria=calcados-masculinos">CALÇADOS MASCULINOS</a>
+            <a href="categorias.html?categoria=perfumes">PERFUMES</a>
+            <a href="categorias.html?categoria=bolsas">BOLSAS</a>
+            <a href="categorias.html?categoria=acessorios">ACESSÓRIOS</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="sobre.html">SOBRE NÓS</a>
+      <a href="login.html">LOGIN / CADASTRE-SE</a>
+      <a href="meus-pedidos.html">MEUS PEDIDOS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero-banner">
+      <a href="categorias.html?categoria=nova-colecao" class="banner-button">
+        <img src="img/banner-principal.png" alt="Nova coleção Safay">
+      </a>
+    </section>
+
+    <section class="section">
+      <h2><span></span>DESTAQUES</h2>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="scrollCarousel('produtos',-1)">❮</button>
+        <div class="horizontal-scroll products-scroll" id="produtos"></div>
+        <button class="carousel-btn right" onclick="scrollCarousel('produtos',1)">❯</button>
+      </div>
+    </section>
+
+    <section id="categorias" class="section">
+      <h2><span></span>CATEGORIAS</h2>
+
+      <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="scrollCarousel('categorias-scroll',-1)">❮</button>
+
+        <div class="horizontal-scroll categories-scroll" id="categorias-scroll">
+          <a class="category" href="categorias.html?categoria=vestidos">
+            <img src="img/cat-vestidos.png" alt="Vestidos">
+            <h3>Vestidos</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=blusas-femininas">
+            <img src="img/cat-blusas.png" alt="Blusas Femininas">
+            <h3>Blusas Femininas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=bodys">
+            <img src="img/cat-bodys.png" alt="Bodys">
+            <h3>Bodys</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=saias">
+            <img src="img/cat-saias.png" alt="Saias">
+            <h3>Saias</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=shorts-femininos">
+            <img src="img/cat-shorts.png" alt="Shorts Femininos">
+            <h3>Shorts Femininos</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=macaquinhos">
+            <img src="img/cat-macaquinhos.png" alt="Macaquinhos">
+            <h3>Macaquinhos</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=calcas-femininas">
+            <img src="img/cat-calcas.png" alt="Calças Femininas">
+            <h3>Calças Femininas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=blusas-masculinas">
+            <img src="img/cat-blusas-masculinas.png" alt="Blusas Masculinas">
+            <h3>Blusas Masculinas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=bermudas-masculinas">
+            <img src="img/cat-bermudas-masculinas.png" alt="Bermudas Masculinas">
+            <h3>Bermudas Masculinas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=calcas-masculinas">
+            <img src="img/cat-calcas-masculinas.png" alt="Calças Masculinas">
+            <h3>Calças Masculinas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=calcados-femininos">
+            <img src="img/cat-calcados-femininos.png" alt="Calçados Femininos">
+            <h3>Calçados Femininos</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=calcados-masculinos">
+            <img src="img/cat-calcados-masculinos.png" alt="Calçados Masculinos">
+            <h3>Calçados Masculinos</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=perfumes">
+            <img src="img/cat-perfumes.png" alt="Perfumes">
+            <h3>Perfumes</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=bolsas">
+            <img src="img/cat-bolsas.png" alt="Bolsas">
+            <h3>Bolsas</h3>
+          </a>
+
+          <a class="category" href="categorias.html?categoria=acessorios">
+            <img src="img/cat-acessorios.png" alt="Acessórios">
+            <h3>Acessórios</h3>
+          </a>
+        </div>
+
+        <button class="carousel-btn right" onclick="scrollCarousel('categorias-scroll',1)">❯</button>
+      </div>
+    </section>
+
+    <section id="sobre" class="benefits">
+      <a class="whatsapp-float" href="#" aria-label="WhatsApp">
+        <img src="img/whatsapp-float.png" alt="WhatsApp">
+      </a>
+
+      <h2>POR QUE COMPRAR NA SAFAY?</h2>
+
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <img src="img/icon-pagamento.png" alt="" class="benefit-icon">
+          <h3>Pagamento Seguro</h3>
+          <p>Suas compras protegidas com total segurança</p>
+        </div>
+
+        <div class="benefit-item">
+          <img src="img/icon-troca.png" alt="" class="benefit-icon">
+          <h3>Troca Garantida</h3>
+          <p>Não gostou? Trocamos sem complicação</p>
+        </div>
+
+        <div class="benefit-item">
+          <img src="img/icon-whatsapp.png" alt="" class="benefit-icon">
+          <h3>Atendimento via WhatsApp</h3>
+          <p>Tire suas dúvidas diretamente com a gente</p>
+        </div>
+
+        <div class="benefit-item">
+          <img src="img/icon-parcela.png" alt="" class="benefit-icon">
+          <h3>Parcele em 3x sem Juros</h3>
+          <p>Compre mais pagando menos por mês</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-column footer-brand">
+      <img class="footer-logo" src="img/logo-safay.png" alt="Safay">
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTATO</h4>
+      <p>(92) XXXXX-XXXX</p>
+      <p>Seg à Sáb: 9h às 20h</p>
+      <p>Av. Nepal, n°06, Nova Cidade, Manaus - AM</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>REDES SOCIAIS</h4>
+
+      <p class="social-line">
+        <svg viewBox="0 0 32 32" class="social-svg">
+          <path d="M16.04 3C9.45 3 4.09 8.36 4.09 14.95c0 2.1.55 4.15 1.6 5.96L4 29l8.31-1.64a11.85 11.85 0 0 0 5.73 1.47h.01C24.64 28.83 30 23.47 30 16.88 30 10.29 22.63 3 16.04 3zm0 23.78h-.01c-1.79 0-3.54-.48-5.07-1.39l-.36-.21-4.93.97.98-4.8-.24-.39a9.88 9.88 0 0 1-1.5-5.23c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.02 2.91a9.86 9.86 0 0 1 2.91 7.02c0 5.47-4.45 9.92-9.93 9.92zm5.44-7.43c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+        <span>(92) xxxxx-xxxx</span>
+      </p>
+
+      <p class="social-line">
+        <svg viewBox="0 0 24 24" class="social-svg">
+          <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-2.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+        </svg>
+        <span>@safay_modasevaiedades</span>
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>POLÍTICA DE TROCA</h4>
+      <p>Aceitamos trocas em até 7 dias após o recebimento do produto. O item deve estar sem uso e com etiqueta. Para solicitar a troca entre em contato via WhatsApp.</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>PAGAMENTOS</h4>
+
+      <div class="payment-icons">
+        <img src="img/pay-visa.png" alt="Visa">
+        <img src="img/pay-mastercard.png" alt="Mastercard">
+        <img src="img/pay-pix.png" alt="Pix">
+      </div>
+    </div>
+  </footer>
+
+  <div class="copyright">© 2026 Safay Roupas e Variedades. Todos os direitos reservados.</div>
+
+  <div class="cart-overlay" id="cart-overlay" onclick="fecharCarrinho()"></div>
+
+  <aside class="cart-panel" id="cart-panel">
+    <div class="cart-header">
+      <h2>Meu Carrinho (<span id="cart-title-count">0</span>)</h2>
+      <button onclick="fecharCarrinho()">×</button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-total">
+      <div>
+        <span>Total:</span>
+        <strong id="cart-total">R$ 0,00</strong>
+      </div>
+
+      <p id="cart-installments">ou até 3x de R$ 0,00</p>
+
+      <button class="checkout-btn" onclick="window.location.href='pagamento.html'">
+        FINALIZAR COMPRA
+      </button>
+    </div>
+  </aside>
+
+</body>
+</html>
